@@ -1,0 +1,64 @@
+{
+  "id": "./",
+  "name": "Chit Fund Tracker — Smart Ledger & Loans",
+  "short_name": "Chit Tracker",
+  "description": "Offline-first Chit Fund, ROSCA & Money Lending ledger with exact partial payment tracking, auction-locked dues, and Google Drive backup.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#080c14",
+  "theme_color": "#080c14",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Chit Fund Dashboard",
+      "short_name": "Chit Fund",
+      "description": "Open Chit Fund groups and auctions",
+      "url": "./?view=chits",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Money Lending",
+      "short_name": "Loans",
+      "description": "Open Money Lending & Interest ledger",
+      "url": "./?view=loans",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Reports & Exports",
+      "short_name": "Reports",
+      "description": "View statements and printable reports",
+      "url": "./?view=reports",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
+
