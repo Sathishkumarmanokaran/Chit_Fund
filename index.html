@@ -2028,6 +2028,573 @@ main.container > section:not(.hidden) {
   border-top: 1px dashed var(--border-subtle);
   font-size: 12px;
 }
+/* ==========================================================================
+   V2.1 UPDATES: ANALYTICS, CHARTS, QUICK SEARCH, PRIVACY & PIN LOCK
+   ========================================================================== */
+
+/* Privacy Mode — blurs sensitive monetary figures; hover/tap to peek */
+body.privacy-mode .stat-value.mono,
+body.privacy-mode .metric-box b.mono,
+body.privacy-mode .summary-pill b.mono,
+body.privacy-mode .member-dues-tag b.mono,
+body.privacy-mode .loan-stat-val,
+body.privacy-mode .loan-metric b,
+body.privacy-mode .donut-center-val,
+body.privacy-mode .portfolio-bar-val,
+body.privacy-mode .focus-val,
+body.privacy-mode .members-sum-val,
+body.privacy-mode td.mono,
+body.privacy-mode span.mono.privacy-sensitive {
+  filter: blur(7px);
+  user-select: none;
+  transition: filter 0.15s ease;
+  cursor: pointer;
+}
+body.privacy-mode .stat-value.mono:hover,
+body.privacy-mode .metric-box b.mono:hover,
+body.privacy-mode .summary-pill b.mono:hover,
+body.privacy-mode .member-dues-tag b.mono:hover,
+body.privacy-mode .loan-stat-val:hover,
+body.privacy-mode .loan-metric b:hover,
+body.privacy-mode .donut-center-val:hover,
+body.privacy-mode .portfolio-bar-val:hover,
+body.privacy-mode .focus-val:hover,
+body.privacy-mode .members-sum-val:hover,
+body.privacy-mode td.mono:hover,
+body.privacy-mode span.mono.privacy-sensitive:hover {
+  filter: none;
+}
+
+#privacyToggleBtn.privacy-active {
+  border-color: var(--warning);
+  color: var(--warning-text);
+  background: var(--warning-light);
+}
+
+/* Dashboard Analytics Grid */
+.analytics-panel {
+  margin-bottom: 20px;
+}
+.analytics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.analytics-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.1fr 1.25fr;
+  gap: 16px;
+  padding: 16px 20px 20px;
+}
+@media (max-width: 980px) {
+  .analytics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .analytics-card.focus-card {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+}
+.analytics-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.analytics-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.donut-svg-box {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+}
+.donut-svg {
+  width: 112px;
+  height: 112px;
+  transform: rotate(-90deg);
+}
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.donut-center-pct {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+.donut-center-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.legend-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.portfolio-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.portfolio-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.portfolio-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.portfolio-bar-val {
+  color: var(--text-main);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.portfolio-track {
+  height: 8px;
+  background: var(--bg-input);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+}
+.portfolio-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.focus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.focus-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+.focus-item:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.focus-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.focus-item-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.focus-item-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.focus-val {
+  font-size: 12px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+/* Group Detail: Auction Dividend Trend Mini-Chart */
+.trend-chart-card {
+  margin: 0 20px 14px;
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.trend-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.trend-chart-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.trend-chart-legend {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.trend-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 110px;
+  padding: 8px 4px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.trend-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  flex: 1;
+  max-width: 72px;
+}
+.trend-bar-pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 76px;
+  width: 100%;
+  justify-content: center;
+}
+.trend-bar {
+  width: 12px;
+  min-height: 4px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+}
+.trend-bar.bid {
+  background: linear-gradient(180deg, var(--primary) 0%, #4338ca 100%);
+}
+.trend-bar.div {
+  background: linear-gradient(180deg, var(--success) 0%, #059669 100%);
+}
+.trend-bar-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-bottom: 4px;
+}
+
+/* Members Filtered Summary Bar */
+.members-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 20px 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+}
+.members-summary-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.members-sum-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.members-sum-val {
+  color: var(--text-main);
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+
+/* Backup Health Bar */
+.backup-health-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.backup-health-bar.stale {
+  background: var(--warning-light);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.backup-health-bar.healthy {
+  background: var(--success-light);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* Global Quick Search / Command Palette */
+.cmd-search-input-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+.cmd-search-input-wrap span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  opacity: 0.7;
+}
+.cmd-search-input {
+  width: 100%;
+  padding: 13px 16px 13px 42px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+.cmd-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+.cmd-results {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cmd-group-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  padding: 0 4px 4px;
+}
+.cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  margin-bottom: 6px;
+}
+.cmd-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.cmd-item-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.cmd-item-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.cmd-item-right {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+/* App PIN Lock Overlay */
+.pin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 12, 20, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.pin-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--text-dim);
+  background: transparent;
+  transition: all 0.15s ease;
+}
+.pin-dot.filled {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: scale(1.15);
+}
+.pin-dot.error {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pin-key {
+  height: 52px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.pin-key:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+.pin-key:active {
+  transform: scale(0.95);
+}
+.pin-key.muted {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* CSV Export Grid */
+.csv-export-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+@media (max-width: 520px) {
+  .csv-export-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .pin-overlay,
+  .analytics-head button,
+  #privacyToggleBtn,
+  #globalSearchBtn,
+  #repExportCsvBtn {
+    display: none !important;
+  }
+  body.privacy-mode .stat-value.mono,
+  body.privacy-mode td.mono {
+    filter: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -2060,6 +2627,12 @@ main.container > section:not(.hidden) {
       </button>
       <button class="btn btn-sm hidden" id="installAppBtn" title="Install as App on Android, Windows, or Mac" style="border-color:var(--primary);color:var(--primary)">
         <span data-i18n="installBtn">📲 Install</span>
+      </button>
+      <button class="btn btn-icon btn-sm" id="globalSearchBtn" title="Quick Search across all groups, members & loans (Ctrl+K)">
+        <span>🔍</span>
+      </button>
+      <button class="btn btn-icon btn-sm" id="privacyToggleBtn" title="Privacy Mode: Hide / Show ₹ amounts">
+        <span id="privacyIcon">👁️</span>
       </button>
       <button class="btn btn-sm" id="langToggleBtn" title="Switch Language (English / தமிழ்)">
         <span id="langLabel">🌐 தமிழ்</span>
@@ -2163,6 +2736,54 @@ main.container > section:not(.hidden) {
         <div class="stat-value mono" style="font-size:18px" id="kpiCollection">₹0 / ₹0</div>
         <div class="stat-foot">
           <span id="kpiPercent">0% collected</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXECUTIVE ANALYTICS & TODAY'S FOCUS -->
+    <div class="panel analytics-panel" id="dashAnalyticsPanel">
+      <div class="analytics-head">
+        <div class="analytics-head-title">
+          <span>📈</span>
+          <span data-i18n="analyticsTitle">Portfolio Analytics &amp; Focus</span>
+          <span class="badge badge-indigo">v2.1</span>
+        </div>
+        <button type="button" class="btn btn-sm" id="toggleAnalyticsBtn">
+          <span id="toggleAnalyticsText" data-i18n="hideBtn">Hide</span>
+        </button>
+      </div>
+      <div class="analytics-grid" id="dashAnalyticsBody">
+        <!-- 1. Collection Donut -->
+        <div class="analytics-card">
+          <div class="analytics-card-title">
+            <span data-i18n="collectionHealth">Collection Health</span>
+            <span id="analyticsGroupCountBadge" class="badge badge-green">0 active</span>
+          </div>
+          <div class="donut-wrap" id="analyticsDonutWrap">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+        <!-- 2. Combined Portfolio Snapshot -->
+        <div class="analytics-card">
+          <div class="analytics-card-title">
+            <span data-i18n="combinedPortfolio">Chits + Loans Capital</span>
+            <span class="badge badge-gold">Overview</span>
+          </div>
+          <div class="portfolio-bars" id="analyticsPortfolioBars">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+        <!-- 3. Today's Focus / Action Items -->
+        <div class="analytics-card focus-card">
+          <div class="analytics-card-title">
+            <span data-i18n="todaysFocus">Action Center</span>
+            <button type="button" class="btn btn-sm" id="focusQuickSearchBtn" style="padding:2px 8px;font-size:11px">
+              🔍 Find Member <span class="kbd-hint">Ctrl+K</span>
+            </button>
+          </div>
+          <div class="focus-list" id="analyticsFocusList">
+            <!-- Rendered dynamically -->
+          </div>
         </div>
       </div>
     </div>
@@ -2366,6 +2987,7 @@ main.container > section:not(.hidden) {
           <span>＋ Record Next Auction</span>
         </button>
       </div>
+      <div id="auctionTrendContainer" class="hidden"></div>
       <div class="table-scroll">
         <table class="data-table">
           <thead>
@@ -2409,6 +3031,9 @@ main.container > section:not(.hidden) {
         </div>
       </div>
 
+      <!-- FILTERED SUMMARY BAR -->
+      <div id="membersFilterSummary" class="members-summary-bar hidden"></div>
+
       <!-- CARDS VIEW (DEFAULT ON MOBILE) -->
       <div id="memberCardsView" class="member-cards-grid">
         <!-- Rendered dynamically -->
@@ -2437,6 +3062,9 @@ main.container > section:not(.hidden) {
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-success" id="repShareWhatsAppBtn">
           <span>📢 Share on WhatsApp Group</span>
+        </button>
+        <button class="btn" id="repExportCsvBtn" title="Download current report as Excel-friendly CSV">
+          <span>📥 Export CSV</span>
         </button>
         <button class="btn btn-primary" id="printReportActionBtn">
           <span>🖨️ Print / Save PDF</span>
@@ -2957,6 +3585,9 @@ main.container > section:not(.hidden) {
       <button class="modal-close" data-close="backupModal">✕</button>
     </div>
     <div class="modal-body">
+      <div id="backupHealthBar" class="backup-health-bar">
+        <span>🛡️ Checking backup status...</span>
+      </div>
       <!-- TABS -->
       <div class="backup-tabs">
         <button class="backup-tab-btn active" id="bTabDriveBtn">
@@ -3045,13 +3676,24 @@ main.container > section:not(.hidden) {
           <div class="backup-card-title">
             <span>📥 Export Local Backup (.json)</span>
           </div>
-          <p class="backup-card-desc">Download a complete JSON snapshot of all chit groups, member ledgers, and exact payments.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <p class="backup-card-desc">Download a complete JSON snapshot or Excel-ready CSV spreadsheets (UTF-8 Tamil supported).</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
             <button class="btn btn-primary" id="btnExportJson">
               <span>⬇️ Download JSON Backup</span>
             </button>
-            <button class="btn" id="btnExportCsv">
-              <span>📊 Export Excel / CSV</span>
+          </div>
+          <div class="csv-export-grid">
+            <button class="btn btn-sm" id="btnExportCsv">
+              <span>📊 Groups Summary CSV</span>
+            </button>
+            <button class="btn btn-sm" id="btnExportMembersCsv">
+              <span>👥 Member Dues CSV</span>
+            </button>
+            <button class="btn btn-sm" id="btnExportAuctionsCsv">
+              <span>🏆 Auctions Log CSV</span>
+            </button>
+            <button class="btn btn-sm" id="btnExportLoansCsv">
+              <span>💰 Loans Portfolio CSV</span>
             </button>
           </div>
         </div>
@@ -3065,6 +3707,20 @@ main.container > section:not(.hidden) {
             <span>📂 Select JSON File to Restore</span>
             <input type="file" id="restoreFileInput" accept=".json,application/json" hidden>
           </label>
+        </div>
+
+        <div class="backup-card">
+          <div class="backup-card-title">
+            <span>🔒 App Privacy &amp; 4-Digit PIN Lock</span>
+          </div>
+          <p class="backup-card-desc">Optional local PIN lock to protect your ledger when sharing your phone or laptop. Stored as a local hash only.</p>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="password" inputmode="numeric" maxlength="4" id="pinSetupInput" class="form-input" style="max-width:130px;letter-spacing:6px;text-align:center;font-weight:800" placeholder="••••">
+            <button class="btn btn-primary btn-sm" id="btnSavePinLock"><span>🔐 Set / Update PIN</span></button>
+            <button class="btn btn-danger btn-sm hidden" id="btnRemovePinLock"><span>Remove PIN</span></button>
+            <button class="btn btn-sm hidden" id="btnLockNow"><span>Lock Now</span></button>
+            <span id="pinLockStatusBadge" class="badge">Off</span>
+          </div>
         </div>
 
         <div class="backup-card">
@@ -3155,6 +3811,57 @@ main.container > section:not(.hidden) {
     </div>
     <div class="modal-foot">
       <button type="button" class="btn btn-primary" data-close="installGuideModal">Got It</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: GLOBAL QUICK SEARCH (CTRL+K) ==================== -->
+<div class="modal-overlay hidden" id="globalSearchModal">
+  <div class="modal-dialog" style="max-width:580px">
+    <div class="sheet-handle"></div>
+    <div class="modal-head">
+      <h3>🔍 Quick Find — Groups, Members &amp; Borrowers</h3>
+      <button class="modal-close" data-close="globalSearchModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cmd-search-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" class="cmd-search-input" placeholder="Search member name, phone, chit group, or borrower...">
+      </div>
+      <div class="cmd-results" id="globalSearchResults"></div>
+    </div>
+    <div class="modal-foot" style="justify-content:space-between">
+      <span style="font-size:11px;color:var(--text-muted)">Tip: Press <span class="kbd-hint">Ctrl+K</span> anytime to search across all groups &amp; loans</span>
+      <button type="button" class="btn btn-sm" data-close="globalSearchModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== OVERLAY: OPTIONAL 4-DIGIT APP PIN LOCK ==================== -->
+<div class="pin-overlay hidden" id="pinLockOverlay">
+  <div class="pin-card">
+    <div class="brand-icon" style="margin:0 auto 12px;width:48px;height:48px;font-size:24px">🔒</div>
+    <h2 style="font-size:19px;font-weight:800;color:var(--text-main)">Chit Fund Tracker Locked</h2>
+    <p id="pinLockMsg" style="font-size:12px;color:var(--text-muted);margin-top:4px">Enter your 4-digit PIN to unlock</p>
+    <div class="pin-dots" id="pinDotsRow">
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+      <span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad" id="pinPadGrid">
+      <button type="button" class="pin-key" data-pinkey="1">1</button>
+      <button type="button" class="pin-key" data-pinkey="2">2</button>
+      <button type="button" class="pin-key" data-pinkey="3">3</button>
+      <button type="button" class="pin-key" data-pinkey="4">4</button>
+      <button type="button" class="pin-key" data-pinkey="5">5</button>
+      <button type="button" class="pin-key" data-pinkey="6">6</button>
+      <button type="button" class="pin-key" data-pinkey="7">7</button>
+      <button type="button" class="pin-key" data-pinkey="8">8</button>
+      <button type="button" class="pin-key" data-pinkey="9">9</button>
+      <button type="button" class="pin-key muted" data-pinkey="clear">Clear</button>
+      <button type="button" class="pin-key" data-pinkey="0">0</button>
+      <button type="button" class="pin-key muted" data-pinkey="back">⌫</button>
     </div>
   </div>
 </div>
@@ -4350,6 +5057,8 @@ main.container > section:not(.hidden) {
     if ($("badgeModuleLoanCount")) $("badgeModuleLoanCount").textContent = loanCount;
     if ($("badgeModuleLoanCount2")) $("badgeModuleLoanCount2").textContent = loanCount;
 
+    if (typeof renderDashboardAnalytics === "function") renderDashboardAnalytics();
+
     const query = ($("groupSearchInput").value || "").toLowerCase().trim();
     const filtered = state.groups.filter(g => g.name.toLowerCase().includes(query));
 
@@ -4827,6 +5536,7 @@ main.container > section:not(.hidden) {
     if (nextUnrecorded) {
       $("recordNextAuctionBtn").onclick = () => openAuctionModal(nextUnrecorded.month);
     }
+    if (typeof renderAuctionTrendChart === "function") renderAuctionTrendChart(g);
   }
 
   /* ---------------------------------------------------------
@@ -4848,6 +5558,8 @@ main.container > section:not(.hidden) {
       if (filter === "winner") return isWinner;
       return true;
     });
+
+    if (typeof renderMembersSummaryBar === "function") renderMembersSummaryBar(g, filtered);
 
     // Render Cards View
     const cardsBox = $("memberCardsView");
@@ -5492,7 +6204,15 @@ main.container > section:not(.hidden) {
   };
 
   $("groupWhatsAppNoticeBtn").onclick = () => openWhatsAppGroupNotice("auction");
-  $("repShareWhatsAppBtn").onclick = () => openWhatsAppGroupNotice("dues");
+  $("repShareWhatsAppBtn").onclick = () => {
+    if (typeof currentReportTab !== "undefined" && currentReportTab === "lending") {
+      openLendingPortfolioWhatsAppNotice();
+    } else if (reportsGroupId) {
+      openWhatsAppGroupNotice("dues");
+    } else {
+      openAllGroupsWhatsAppNotice();
+    }
+  };
 
   /* ---------------------------------------------------------
      MODAL: MEMBER PROFILE EDIT
@@ -7394,6 +8114,8 @@ main.container > section:not(.hidden) {
   function openBackupModal() {
     renderSnapshotHistory();
     loadGoogleDriveConfig();
+    if (typeof renderBackupHealth === "function") renderBackupHealth();
+    if (typeof syncPinSettingsUI === "function") syncPinSettingsUI();
     $("fileProtocolWarning").classList.toggle("hidden", window.location.protocol !== "file:");
     setModal("backupModal", true);
   }
@@ -7436,6 +8158,7 @@ main.container > section:not(.hidden) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    if (typeof recordBackupTimestamp === "function") recordBackupTimestamp("JSON Download");
     return fileName;
   }
 
@@ -7489,21 +8212,10 @@ main.container > section:not(.hidden) {
     toast("Local JSON backup downloaded successfully!", "success");
   };
 
-  $("btnExportCsv").onclick = () => {
-    let csv = "Group Name,Member Count,Duration,Monthly Fee,Pool Size,Start Date,Commission %\n";
-    state.groups.forEach(g => {
-      csv += `"${g.name.replace(/"/g, '""')}",${g.memberCount},${g.duration},${g.monthlyAmount},${g.memberCount * g.monthlyAmount},"${g.startDate}",${g.commissionRate}\n`;
-    });
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `ChitFund_Groups_Summary_${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    toast("CSV exported successfully!", "success");
-  };
+  $("btnExportCsv").onclick = () => exportGroupsSummaryCsv();
+  if ($("btnExportMembersCsv")) $("btnExportMembersCsv").onclick = () => exportAllMemberDuesCsv();
+  if ($("btnExportAuctionsCsv")) $("btnExportAuctionsCsv").onclick = () => exportAuctionsLogCsv();
+  if ($("btnExportLoansCsv")) $("btnExportLoansCsv").onclick = () => exportLoansPortfolioCsv();
 
   // 4. RESTORE FROM FILE
   $("restoreFileInput").onchange = e => {
@@ -7553,6 +8265,7 @@ main.container > section:not(.hidden) {
         id: uid("snap"),
         timestamp: new Date().toISOString(),
         groupsCount: state.groups.length,
+        loansCount: (state.loans || []).length,
         data: JSON.stringify(state)
       };
       snaps.unshift(newSnap);
@@ -7578,7 +8291,7 @@ main.container > section:not(.hidden) {
       return `
         <div class="snapshot-item">
           <div class="snapshot-info">
-            <b>${s.groupsCount} Chit Groups</b>
+            <b>${s.groupsCount} Chit Groups • ${s.loansCount || 0} Loans</b>
             <small>Checkpoint: ${dt}</small>
           </div>
           <button class="btn btn-sm" data-restoresnap="${s.id}">Rollback</button>
@@ -8001,11 +8714,16 @@ main.container > section:not(.hidden) {
     });
   })();
 
-  // Keyboard shortcut: Ctrl/Cmd + K or '/' to focus active search bar
+  // Keyboard shortcut: Ctrl/Cmd + K opens Global Quick Search; '/' focuses active search bar
   document.addEventListener("keydown", (e) => {
     const tag = (document.activeElement && document.activeElement.tagName) || "";
     const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
-    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (!isTyping && e.key === "/")) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (typeof openGlobalSearchModal === "function") openGlobalSearchModal();
+      return;
+    }
+    if (!isTyping && e.key === "/") {
       let target = null;
       if (!$("detailSection").classList.contains("hidden") && !$("membersPanel").classList.contains("hidden")) {
         target = $("memberSearchInput");
@@ -8073,7 +8791,13 @@ main.container > section:not(.hidden) {
       borrowerAccountsHint: "Record interest receipts or principal reductions. View borrower passbook statements anytime.",
       searchLoans: "Search borrower, phone...",
       lblDuration: "Total Auctions / Rounds (Synced to Members) *",
-      helpDuration: "Always equal to Total Members so every member wins 1 auction."
+      helpDuration: "Always equal to Total Members so every member wins 1 auction.",
+      analyticsTitle: "Portfolio Analytics & Focus",
+      hideBtn: "Hide",
+      showBtn: "Show",
+      collectionHealth: "Collection Health",
+      combinedPortfolio: "Chits + Loans Capital",
+      todaysFocus: "Action Center"
     },
     ta: {
       navChits: "🏢 சீட்டு நிதி",
@@ -8118,7 +8842,13 @@ main.container > section:not(.hidden) {
       borrowerAccountsHint: "வட்டி ரசீதுகள் அல்லது அசல் குறைப்புகளை பதிவு செய்யவும். பாஸ்புக் அறிக்கையை பார்க்கலாம்.",
       searchLoans: "பெயர், தொலைபேசி தேடு...",
       lblDuration: "மொத்த ஏல சுற்றுகள் (உறுப்பினர்களுக்கு சமம்) *",
-      helpDuration: "ஒவ்வொரு உறுப்பினரும் 1 ஏலம் எடுக்க மொத்த உறுப்பினர் எண்ணிக்கைக்கு சமமாக இருக்கும்."
+      helpDuration: "ஒவ்வொரு உறுப்பினரும் 1 ஏலம் எடுக்க மொத்த உறுப்பினர் எண்ணிக்கைக்கு சமமாக இருக்கும்.",
+      analyticsTitle: "தொகுப்பு பகுப்பாய்வு & கவனம்",
+      hideBtn: "மறை",
+      showBtn: "காட்டு",
+      collectionHealth: "வசூல் நிலை",
+      combinedPortfolio: "சீட்டு + கடன் மூலதனம்",
+      todaysFocus: "முக்கிய நடவடிக்கைகள்"
     }
   };
 
@@ -8522,6 +9252,801 @@ main.container > section:not(.hidden) {
       printAuctionSlip(g, a);
     };
   }
+
+  /* =========================================================
+     V2.1 FEATURES: ANALYTICS, CHARTS, GLOBAL SEARCH, PRIVACY,
+     APP PIN LOCK, BACKUP HEALTH, MULTI-CSV & WHATSAPP FIXES
+     ========================================================= */
+  var PRIVACY_KEY = "chit_privacy_v1";
+  var PIN_HASH_KEY = "chit_pin_hash_v1";
+  var LAST_BACKUP_KEY = "chit_last_backup_v1";
+  var ANALYTICS_HIDE_KEY = "chit_analytics_hidden_v1";
+
+  /* --- 1. PRIVACY MODE (BLUR ₹ AMOUNTS) --- */
+  function applyPrivacyMode(enabled) {
+    const isOn = !!enabled;
+    document.body.classList.toggle("privacy-mode", isOn);
+    if ($("privacyToggleBtn")) {
+      $("privacyToggleBtn").classList.toggle("privacy-active", isOn);
+      $("privacyToggleBtn").title = isOn ? "Privacy Mode ON — Click to show ₹ amounts (hover any number to peek)" : "Privacy Mode: Hide / Show ₹ amounts";
+    }
+    if ($("privacyIcon")) $("privacyIcon").textContent = isOn ? "🙈" : "👁️";
+  }
+
+  function togglePrivacyMode() {
+    const next = !document.body.classList.contains("privacy-mode");
+    localStorage.setItem(PRIVACY_KEY, next ? "1" : "0");
+    applyPrivacyMode(next);
+    toast(next ? "Privacy Mode ON — Amounts blurred (hover to peek)" : "Privacy Mode OFF — Amounts visible", "info");
+  }
+
+  if ($("privacyToggleBtn")) $("privacyToggleBtn").onclick = togglePrivacyMode;
+  applyPrivacyMode(localStorage.getItem(PRIVACY_KEY) === "1");
+
+  /* --- 2. DASHBOARD ANALYTICS & ACTION CENTER --- */
+  function applyAnalyticsCollapse() {
+    const hidden = localStorage.getItem(ANALYTICS_HIDE_KEY) === "1";
+    const body = $("dashAnalyticsBody");
+    const txt = $("toggleAnalyticsText");
+    if (body) body.classList.toggle("hidden", hidden);
+    if (txt) {
+      const lang = localStorage.getItem(LANG_KEY) || "en";
+      txt.textContent = hidden ? (I18N[lang]?.showBtn || "Show") : (I18N[lang]?.hideBtn || "Hide");
+    }
+  }
+
+  if ($("toggleAnalyticsBtn")) {
+    $("toggleAnalyticsBtn").onclick = () => {
+      const cur = localStorage.getItem(ANALYTICS_HIDE_KEY) === "1";
+      localStorage.setItem(ANALYTICS_HIDE_KEY, cur ? "0" : "1");
+      applyAnalyticsCollapse();
+    };
+  }
+  applyAnalyticsCollapse();
+
+  if ($("focusQuickSearchBtn")) {
+    $("focusQuickSearchBtn").onclick = () => openGlobalSearchModal();
+  }
+
+  function renderDashboardAnalytics() {
+    const donutWrap = $("analyticsDonutWrap");
+    const barsWrap = $("analyticsPortfolioBars");
+    const focusWrap = $("analyticsFocusList");
+    if (!donutWrap || !barsWrap || !focusWrap) return;
+
+    let totalPool = 0, totalPaid = 0, totalPending = 0, activeGroups = 0;
+    let nextAuctionInfo = null;
+    let pendingGroupTop = null;
+
+    state.groups.forEach(g => {
+      normalizeGroup(g);
+      totalPool += (g.memberCount * g.monthlyAmount);
+      const done = g.auctions.filter(a => a.recorded).length;
+      if (done < g.duration) {
+        activeGroups++;
+        const nextAuc = g.auctions.find(a => !a.recorded);
+        if (nextAuc && (!nextAuctionInfo || nextAuc.month < nextAuctionInfo.month)) {
+          nextAuctionInfo = { groupId: g.id, groupName: g.name, month: nextAuc.month, date: periodDate(g, nextAuc.month) };
+        }
+      }
+      let gPending = 0;
+      g.members.forEach(m => {
+        const r = memberPending(g, m);
+        totalPaid += r.paid;
+        totalPending += r.pending;
+        gPending += r.pending;
+      });
+      if (gPending > 0 && (!pendingGroupTop || gPending > pendingGroupTop.pending)) {
+        pendingGroupTop = { groupId: g.id, groupName: g.name, pending: gPending };
+      }
+    });
+
+    if ($("analyticsGroupCountBadge")) {
+      $("analyticsGroupCountBadge").textContent = `${activeGroups} active`;
+    }
+
+    // Donut chart
+    const grand = totalPaid + totalPending;
+    const pct = grand > 0 ? Math.round((totalPaid / grand) * 100) : 0;
+    const radius = 44;
+    const circ = 2 * Math.PI * radius;
+    const dashPaid = grand > 0 ? (totalPaid / grand) * circ : 0;
+
+    donutWrap.innerHTML = `
+      <div class="donut-svg-box">
+        <svg class="donut-svg" viewBox="0 0 112 112">
+          <circle cx="56" cy="56" r="${radius}" fill="none" stroke="var(--bg-input)" stroke-width="11"></circle>
+          ${grand > 0 ? `<circle cx="56" cy="56" r="${radius}" fill="none" stroke="var(--danger)" stroke-width="11" stroke-dasharray="${circ}" stroke-dashoffset="0" opacity="0.35"></circle>` : ""}
+          <circle cx="56" cy="56" r="${radius}" fill="none" stroke="var(--success)" stroke-width="11" stroke-linecap="round"
+            stroke-dasharray="${dashPaid} ${circ}" style="transition:stroke-dasharray 0.5s ease"></circle>
+        </svg>
+        <div class="donut-center">
+          <span class="donut-center-pct">${pct}%</span>
+          <span class="donut-center-sub">Collected</span>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="legend-row">
+          <span class="legend-label"><span class="legend-dot" style="background:var(--success)"></span>Collected</span>
+          <span class="mono privacy-sensitive" style="font-weight:700;color:var(--success-text)">${money(totalPaid)}</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-label"><span class="legend-dot" style="background:var(--danger)"></span>Pending</span>
+          <span class="mono privacy-sensitive" style="font-weight:700;color:var(--danger-text)">${money(totalPending)}</span>
+        </div>
+        <div class="legend-row" style="padding-top:6px;border-top:1px dashed var(--border-subtle)">
+          <span class="legend-label">Total Due</span>
+          <span class="mono privacy-sensitive" style="font-weight:800;color:var(--text-main)">${money(grand)}</span>
+        </div>
+      </div>
+    `;
+
+    // Combined Chit + Loans capital
+    let loanPrincipalOut = 0, loanInterestEarned = 0, loanPendingInt = 0, overdueLoans = 0;
+    (state.loans || []).forEach(l => {
+      normalizeLoan(l);
+      const lm = getLoanMetrics(l);
+      loanInterestEarned += lm.interestCollected;
+      if (l.status !== "closed") {
+        loanPrincipalOut += lm.currentPrincipal;
+        loanPendingInt += lm.pendingInterest;
+        if (lm.isOverdue) overdueLoans++;
+      }
+    });
+
+    const maxBar = Math.max(totalPool, loanPrincipalOut, loanInterestEarned, 1);
+    barsWrap.innerHTML = `
+      <div class="portfolio-bar-item">
+        <div class="portfolio-bar-meta">
+          <span>🏢 Monthly Chit Pool</span>
+          <span class="portfolio-bar-val">${money(totalPool)}</span>
+        </div>
+        <div class="portfolio-track">
+          <div class="portfolio-fill" style="width:${Math.round((totalPool / maxBar) * 100)}%;background:linear-gradient(90deg,var(--primary),#818cf8)"></div>
+        </div>
+      </div>
+      <div class="portfolio-bar-item">
+        <div class="portfolio-bar-meta">
+          <span>💰 Active Loans Principal</span>
+          <span class="portfolio-bar-val">${money(loanPrincipalOut)}</span>
+        </div>
+        <div class="portfolio-track">
+          <div class="portfolio-fill" style="width:${Math.round((loanPrincipalOut / maxBar) * 100)}%;background:linear-gradient(90deg,var(--gold),#f59e0b)"></div>
+        </div>
+      </div>
+      <div class="portfolio-bar-item">
+        <div class="portfolio-bar-meta">
+          <span>📈 Interest Profit Earned</span>
+          <span class="portfolio-bar-val" style="color:var(--success-text)">${money(loanInterestEarned)}</span>
+        </div>
+        <div class="portfolio-track">
+          <div class="portfolio-fill" style="width:${Math.round((loanInterestEarned / maxBar) * 100)}%;background:linear-gradient(90deg,var(--success),#34d399)"></div>
+        </div>
+      </div>
+    `;
+
+    // Action Center items
+    const items = [];
+    if (pendingGroupTop) {
+      items.push(`
+        <div class="focus-item" data-focus-group="${esc(pendingGroupTop.groupId)}">
+          <div class="focus-item-left">
+            <span>⚠️</span>
+            <div style="min-width:0">
+              <div class="focus-item-title">Top Pending: ${esc(pendingGroupTop.groupName)}</div>
+              <div class="focus-item-sub">Click to view &amp; collect member dues</div>
+            </div>
+          </div>
+          <span class="focus-val" style="color:var(--danger-text)">${money(pendingGroupTop.pending)}</span>
+        </div>
+      `);
+    }
+    if (nextAuctionInfo) {
+      items.push(`
+        <div class="focus-item" data-focus-auc="${esc(nextAuctionInfo.groupId)}">
+          <div class="focus-item-left">
+            <span>🏆</span>
+            <div style="min-width:0">
+              <div class="focus-item-title">Next Auction: ${esc(nextAuctionInfo.groupName)}</div>
+              <div class="focus-item-sub">Round ${nextAuctionInfo.month} • ${esc(nextAuctionInfo.date)}</div>
+            </div>
+          </div>
+          <span class="badge badge-indigo">Open →</span>
+        </div>
+      `);
+    }
+    if (loanPendingInt > 0 || overdueLoans > 0) {
+      items.push(`
+        <div class="focus-item" data-focus-loans="1">
+          <div class="focus-item-left">
+            <span>💰</span>
+            <div style="min-width:0">
+              <div class="focus-item-title">Loan Interest Pending (${overdueLoans} overdue)</div>
+              <div class="focus-item-sub">Tap to open Money Lending ledger</div>
+            </div>
+          </div>
+          <span class="focus-val" style="color:var(--gold)">${money(loanPendingInt)}</span>
+        </div>
+      `);
+    }
+    const lastBackup = localStorage.getItem(LAST_BACKUP_KEY);
+    const daysSinceBackup = lastBackup ? Math.floor((Date.now() - new Date(lastBackup).getTime()) / 86400000) : null;
+    if ((state.groups.length > 0 || (state.loans || []).length > 0) && (daysSinceBackup === null || daysSinceBackup >= 7)) {
+      items.push(`
+        <div class="focus-item" data-focus-backup="1">
+          <div class="focus-item-left">
+            <span>☁️</span>
+            <div style="min-width:0">
+              <div class="focus-item-title">${daysSinceBackup === null ? "No backup saved yet" : `Last backup ${daysSinceBackup} days ago`}</div>
+              <div class="focus-item-sub">Save a JSON copy or upload to Drive</div>
+            </div>
+          </div>
+          <span class="badge badge-yellow">Backup</span>
+        </div>
+      `);
+    }
+
+    if (!items.length) {
+      items.push(`
+        <div class="focus-item" style="cursor:default">
+          <div class="focus-item-left">
+            <span>✅</span>
+            <div>
+              <div class="focus-item-title">Everything looks great!</div>
+              <div class="focus-item-sub">${state.groups.length ? "All dues cleared and backups up to date." : "Create a group or click Load Demo Data to explore."}</div>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    focusWrap.innerHTML = items.slice(0, 3).join("");
+    focusWrap.querySelectorAll("[data-focus-group]").forEach(el => {
+      el.onclick = () => {
+        showGroupDetails(el.dataset.focusGroup);
+        switchGroupTab("members");
+      };
+    });
+    focusWrap.querySelectorAll("[data-focus-auc]").forEach(el => {
+      el.onclick = () => {
+        showGroupDetails(el.dataset.focusAuc);
+        switchGroupTab("auctions");
+      };
+    });
+    focusWrap.querySelectorAll("[data-focus-loans]").forEach(el => {
+      el.onclick = () => showModule("loans");
+    });
+    focusWrap.querySelectorAll("[data-focus-backup]").forEach(el => {
+      el.onclick = () => openBackupModal();
+    });
+  }
+
+  /* --- 3. AUCTION BID & DIVIDEND TREND MINI-CHART --- */
+  function renderAuctionTrendChart(g) {
+    const box = $("auctionTrendContainer");
+    if (!box || !g) return;
+    const done = g.auctions.filter(a => a.recorded);
+    if (!done.length) {
+      box.classList.add("hidden");
+      box.innerHTML = "";
+      return;
+    }
+    const maxBid = Math.max(...done.map(a => a.discount || 0), 1);
+    const maxDiv = Math.max(...done.map(a => a.dividend || 0), 1);
+    const peak = Math.max(maxBid, maxDiv, 1);
+
+    box.classList.remove("hidden");
+    box.innerHTML = `
+      <div class="trend-chart-card">
+        <div class="trend-chart-head">
+          <span class="trend-chart-title">📊 Winning Bid &amp; Dividend Trend (${done.length} recorded)</span>
+          <div class="trend-chart-legend">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--primary);margin-right:4px"></span>Bid Discount</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--success);margin-right:4px"></span>Dividend / Member</span>
+          </div>
+        </div>
+        <div class="trend-bars">
+          ${done.map(a => {
+            const bidH = Math.max(4, Math.round(((a.discount || 0) / peak) * 72));
+            const divH = Math.max(4, Math.round(((a.dividend || 0) / peak) * 72));
+            return `
+              <div class="trend-bar-col" title="Round ${a.month} — Bid: ${money(a.discount)} | Dividend: ${money(a.dividend)}">
+                <div class="trend-bar-pair">
+                  <div class="trend-bar bid" style="height:${bidH}px"></div>
+                  <div class="trend-bar div" style="height:${divH}px"></div>
+                </div>
+                <span class="trend-bar-lbl">A${a.month}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  /* --- 4. MEMBERS FILTERED SUMMARY BAR --- */
+  function renderMembersSummaryBar(g, filtered) {
+    const bar = $("membersFilterSummary");
+    if (!bar || !g) return;
+    if (!g.members.length) {
+      bar.classList.add("hidden");
+      return;
+    }
+    let sumPaid = 0, sumPending = 0, pendingMembers = 0;
+    filtered.forEach(m => {
+      const r = memberPending(g, m);
+      sumPaid += r.paid;
+      sumPending += r.pending;
+      if (r.pending > 0) pendingMembers++;
+    });
+
+    bar.classList.remove("hidden");
+    bar.innerHTML = `
+      <div class="members-summary-group">
+        <span class="members-sum-item">Showing: <span class="members-sum-val">${filtered.length} / ${g.members.length}</span></span>
+        <span class="members-sum-item">Collected: <span class="members-sum-val" style="color:var(--success-text)">${money(sumPaid)}</span></span>
+        <span class="members-sum-item">Pending: <span class="members-sum-val" style="color:${sumPending > 0 ? "var(--danger-text)" : "var(--success-text)"}">${money(sumPending)}</span></span>
+        <span class="members-sum-item">Pending Members: <span class="members-sum-val">${pendingMembers}</span></span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn btn-sm" id="btnGroupExportDuesCsv">📥 Group Dues CSV</button>
+      </div>
+    `;
+    if ($("btnGroupExportDuesCsv")) {
+      $("btnGroupExportDuesCsv").onclick = () => exportSingleGroupDuesCsv(g);
+    }
+  }
+
+  /* --- 5. GLOBAL CROSS-GROUP QUICK SEARCH (CTRL+K) --- */
+  function openGlobalSearchModal() {
+    setModal("globalSearchModal", true);
+    const inp = $("globalSearchInput");
+    if (inp) {
+      inp.value = "";
+      renderGlobalSearchResults("");
+      setTimeout(() => inp.focus(), 60);
+    }
+  }
+
+  function renderGlobalSearchResults(query) {
+    const out = $("globalSearchResults");
+    if (!out) return;
+    const q = (query || "").toLowerCase().trim();
+
+    const matchedGroups = state.groups.filter(g => !q || g.name.toLowerCase().includes(q));
+    const matchedMembers = [];
+    state.groups.forEach(g => {
+      normalizeGroup(g);
+      g.members.forEach(m => {
+        const match = !q || m.name.toLowerCase().includes(q) || (m.phone && m.phone.toLowerCase().includes(q));
+        if (match) {
+          const r = memberPending(g, m);
+          const wm = winMonth(g, m.id);
+          matchedMembers.push({ group: g, member: m, paid: r.paid, pending: r.pending, winMonth: wm });
+        }
+      });
+    });
+
+    const matchedLoans = (state.loans || []).filter(l => {
+      return !q || (l.borrowerName || "").toLowerCase().includes(q) || (l.phone || "").toLowerCase().includes(q);
+    });
+
+    const sections = [];
+
+    if (matchedGroups.length) {
+      sections.push(`
+        <div>
+          <div class="cmd-group-label">Chit Groups (${matchedGroups.length})</div>
+          ${matchedGroups.slice(0, 6).map(g => {
+            const done = g.auctions.filter(a => a.recorded).length;
+            return `
+              <div class="cmd-item" data-cmd-group="${esc(g.id)}">
+                <div>
+                  <div class="cmd-item-title">🏢 ${esc(g.name)}</div>
+                  <div class="cmd-item-sub">${g.memberCount} members • Round ${done}/${g.duration} • ${money(g.monthlyAmount)}/round</div>
+                </div>
+                <div class="cmd-item-right" style="color:var(--primary)">Open →</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `);
+    }
+
+    if (matchedMembers.length) {
+      sections.push(`
+        <div>
+          <div class="cmd-group-label">Chit Members (${matchedMembers.length})</div>
+          ${matchedMembers.slice(0, 10).map(item => `
+            <div class="cmd-item" data-cmd-memgroup="${esc(item.group.id)}" data-cmd-memname="${esc(item.member.name)}">
+              <div>
+                <div class="cmd-item-title">${item.winMonth ? "🏆" : "👤"} ${esc(item.member.name)} ${item.member.phone ? `<small style="color:var(--text-muted)">(${esc(item.member.phone)})</small>` : ""}</div>
+                <div class="cmd-item-sub">${esc(item.group.name)} ${item.winMonth ? `• Won Round ${item.winMonth}` : ""}</div>
+              </div>
+              <div class="cmd-item-right" style="color:${item.pending > 0 ? "var(--danger-text)" : "var(--success-text)"}">
+                ${item.pending > 0 ? `Due ${money(item.pending)}` : "Cleared ✓"}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `);
+    }
+
+    if (matchedLoans.length) {
+      sections.push(`
+        <div>
+          <div class="cmd-group-label">Money Lending Borrowers (${matchedLoans.length})</div>
+          ${matchedLoans.slice(0, 8).map(l => {
+            const lm = getLoanMetrics(l);
+            return `
+              <div class="cmd-item" data-cmd-loan="${esc(l.id)}">
+                <div>
+                  <div class="cmd-item-title">💰 ${esc(l.borrowerName)} ${l.phone ? `<small style="color:var(--text-muted)">(${esc(l.phone)})</small>` : ""}</div>
+                  <div class="cmd-item-sub">Principal: ${money(lm.currentPrincipal)} • ${l.status === "closed" ? "Closed" : lm.isOverdue ? "⚠️ Overdue" : "Active"}</div>
+                </div>
+                <div class="cmd-item-right" style="color:${lm.pendingInterest > 0 ? "var(--gold)" : "var(--success-text)"}">
+                  ${l.status === "closed" ? "Closed" : lm.pendingInterest > 0 ? `Int: ${money(lm.pendingInterest)}` : "Up to date"}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `);
+    }
+
+    if (!sections.length) {
+      out.innerHTML = `
+        <div class="empty-state" style="padding:28px 12px">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">No matches for "${esc(query)}"</div>
+          <p class="empty-desc">Try searching a member name, phone number, chit group, or loan borrower.</p>
+        </div>
+      `;
+      return;
+    }
+
+    out.innerHTML = sections.join("");
+    out.querySelectorAll("[data-cmd-group]").forEach(el => {
+      el.onclick = () => {
+        setModal("globalSearchModal", false);
+        showGroupDetails(el.dataset.cmdGroup);
+      };
+    });
+    out.querySelectorAll("[data-cmd-memgroup]").forEach(el => {
+      el.onclick = () => {
+        setModal("globalSearchModal", false);
+        showGroupDetails(el.dataset.cmdMemgroup);
+        switchGroupTab("members");
+        if ($("memberSearchInput")) $("memberSearchInput").value = el.dataset.cmdMemname || "";
+        const g = getGroup(el.dataset.cmdMemgroup);
+        if (g) renderMembersSection(g);
+      };
+    });
+    out.querySelectorAll("[data-cmd-loan]").forEach(el => {
+      el.onclick = () => {
+        setModal("globalSearchModal", false);
+        showModule("loans");
+        openLoanPassbookModal(el.dataset.cmdLoan);
+      };
+    });
+  }
+
+  if ($("globalSearchBtn")) $("globalSearchBtn").onclick = openGlobalSearchModal;
+  if ($("globalSearchInput")) {
+    $("globalSearchInput").oninput = e => renderGlobalSearchResults(e.target.value);
+  }
+
+  /* --- 6. BACKUP HEALTH TRACKER --- */
+  function recordBackupTimestamp(method = "Manual Backup") {
+    try {
+      localStorage.setItem(LAST_BACKUP_KEY, new Date().toISOString());
+      localStorage.setItem(LAST_BACKUP_KEY + "_method", method);
+      renderBackupHealth();
+    } catch (_) {}
+  }
+
+  function renderBackupHealth() {
+    const bar = $("backupHealthBar");
+    if (!bar) return;
+    const raw = localStorage.getItem(LAST_BACKUP_KEY);
+    const method = localStorage.getItem(LAST_BACKUP_KEY + "_method") || "Backup";
+    if (!raw) {
+      bar.className = "backup-health-bar stale";
+      bar.innerHTML = `<span>⚠️ <strong>No backup downloaded yet</strong> — download a JSON backup or save to Drive to protect your ledger.</span><span class="badge badge-yellow">Action Needed</span>`;
+      return;
+    }
+    const dt = new Date(raw);
+    const days = Math.floor((Date.now() - dt.getTime()) / 86400000);
+    const label = dt.toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    if (days >= 7) {
+      bar.className = "backup-health-bar stale";
+      bar.innerHTML = `<span>⚠️ Last backup: <strong>${label}</strong> (${days} days ago via ${esc(method)})</span><span class="badge badge-yellow">Backup Due</span>`;
+    } else {
+      bar.className = "backup-health-bar healthy";
+      bar.innerHTML = `<span>✅ Last backup: <strong>${label}</strong> (${days === 0 ? "today" : `${days}d ago`} via ${esc(method)})</span><span class="badge badge-green">Protected</span>`;
+    }
+  }
+
+  /* --- 7. OPTIONAL 4-DIGIT APP PIN LOCK --- */
+  async function hashPin(pin) {
+    const salted = `chit_v21_${pin}_salt`;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salted));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    // Lightweight fallback hash for non-secure file:/// contexts
+    let h = 2166136261;
+    for (let i = 0; i < salted.length; i++) {
+      h ^= salted.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `fnv_${(h >>> 0).toString(16)}`;
+  }
+
+  let enteredPin = "";
+  function updatePinDots(isError = false) {
+    const dots = document.querySelectorAll("#pinDotsRow .pin-dot");
+    dots.forEach((d, idx) => {
+      d.classList.toggle("filled", idx < enteredPin.length);
+      d.classList.toggle("error", isError);
+    });
+  }
+
+  function lockApp() {
+    if (!localStorage.getItem(PIN_HASH_KEY)) return;
+    enteredPin = "";
+    updatePinDots(false);
+    if ($("pinLockMsg")) $("pinLockMsg").textContent = "Enter your 4-digit PIN to unlock";
+    if ($("pinLockOverlay")) $("pinLockOverlay").classList.remove("hidden");
+  }
+
+  async function handlePinDigit(key) {
+    if (key === "clear") {
+      enteredPin = "";
+      updatePinDots(false);
+      return;
+    }
+    if (key === "back") {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots(false);
+      return;
+    }
+    if (enteredPin.length >= 4 || !/^\d$/.test(key)) return;
+    enteredPin += key;
+    updatePinDots(false);
+    if (enteredPin.length === 4) {
+      const savedHash = localStorage.getItem(PIN_HASH_KEY);
+      const attempt = await hashPin(enteredPin);
+      if (attempt === savedHash) {
+        if ($("pinLockOverlay")) $("pinLockOverlay").classList.add("hidden");
+        enteredPin = "";
+        updatePinDots(false);
+      } else {
+        updatePinDots(true);
+        if ($("pinLockMsg")) $("pinLockMsg").textContent = "Incorrect PIN. Please try again.";
+        setTimeout(() => {
+          enteredPin = "";
+          updatePinDots(false);
+        }, 450);
+      }
+    }
+  }
+
+  if ($("pinPadGrid")) {
+    $("pinPadGrid").querySelectorAll("[data-pinkey]").forEach(btn => {
+      btn.onclick = () => handlePinDigit(btn.dataset.pinkey);
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    const ov = $("pinLockOverlay");
+    if (!ov || ov.classList.contains("hidden")) return;
+    if (/^\d$/.test(e.key)) handlePinDigit(e.key);
+    else if (e.key === "Backspace") handlePinDigit("back");
+    else if (e.key === "Escape") handlePinDigit("clear");
+  });
+
+  function syncPinSettingsUI() {
+    const hasPin = !!localStorage.getItem(PIN_HASH_KEY);
+    if ($("pinLockStatusBadge")) {
+      $("pinLockStatusBadge").textContent = hasPin ? "Enabled" : "Off";
+      $("pinLockStatusBadge").className = `badge ${hasPin ? "badge-green" : ""}`;
+    }
+    if ($("btnRemovePinLock")) $("btnRemovePinLock").classList.toggle("hidden", !hasPin);
+    if ($("btnLockNow")) $("btnLockNow").classList.toggle("hidden", !hasPin);
+  }
+
+  if ($("btnSavePinLock")) {
+    $("btnSavePinLock").onclick = async () => {
+      const val = ($("pinSetupInput").value || "").trim();
+      if (!/^\d{4}$/.test(val)) {
+        toast("Please enter exactly 4 numeric digits (0-9).", "error");
+        return;
+      }
+      const h = await hashPin(val);
+      localStorage.setItem(PIN_HASH_KEY, h);
+      $("pinSetupInput").value = "";
+      syncPinSettingsUI();
+      toast("4-digit App PIN Lock enabled!", "success");
+    };
+  }
+  if ($("btnRemovePinLock")) {
+    $("btnRemovePinLock").onclick = () => {
+      confirmDialog("Remove App PIN Lock?", "Anyone using this browser will be able to open your ledger without a PIN.", () => {
+        localStorage.removeItem(PIN_HASH_KEY);
+        syncPinSettingsUI();
+        toast("App PIN Lock removed.", "info");
+      });
+    };
+  }
+  if ($("btnLockNow")) {
+    $("btnLockNow").onclick = () => {
+      setModal("backupModal", false);
+      lockApp();
+    };
+  }
+
+  // Lock on startup only if user explicitly enabled PIN Lock
+  syncPinSettingsUI();
+  if (localStorage.getItem(PIN_HASH_KEY)) lockApp();
+
+  /* --- 8. ENHANCED UTF-8 EXCEL-READY CSV EXPORTS --- */
+  function csvCell(val) {
+    const s = String(val ?? "");
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
+  function downloadCsvFile(filename, rows) {
+    const csvContent = "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\n");
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast(`Exported ${filename}`, "success");
+  }
+
+  function exportGroupsSummaryCsv() {
+    const rows = [["Group Name", "Members", "Total Rounds", "Completed Rounds", "Monthly Fee", "Pool Size", "Collected", "Pending Dues", "Start Date", "Commission %", "Mode"]];
+    state.groups.forEach(g => {
+      normalizeGroup(g);
+      let paid = 0, pending = 0;
+      g.members.forEach(m => {
+        const r = memberPending(g, m);
+        paid += r.paid;
+        pending += r.pending;
+      });
+      const done = g.auctions.filter(a => a.recorded).length;
+      rows.push([g.name, g.memberCount, g.duration, done, g.monthlyAmount, g.memberCount * g.monthlyAmount, paid, pending, g.startDate, g.commissionRate, g.winnerPaysFull ? "Winners Pay Full" : "Shared"]);
+    });
+    downloadCsvFile(`ChitFund_Groups_Summary_${new Date().toISOString().slice(0, 10)}.csv`, rows);
+  }
+
+  function exportSingleGroupDuesCsv(g) {
+    if (!g) return;
+    normalizeGroup(g);
+    const rows = [["Group", "Member Name", "Phone", "Won Round", "Total Paid", "Current Pending Dues", "Status"]];
+    g.members.forEach(m => {
+      const r = memberPending(g, m);
+      const wm = winMonth(g, m.id);
+      rows.push([g.name, m.name, m.phone || "", wm || "Not Won", r.paid, r.pending, r.pending > 0 ? "Pending" : "Cleared"]);
+    });
+    const safeName = g.name.replace(/[^a-zA-Z0-9_-]+/g, "_").slice(0, 30);
+    downloadCsvFile(`ChitFund_Dues_${safeName}_${new Date().toISOString().slice(0, 10)}.csv`, rows);
+  }
+
+  function exportAllMemberDuesCsv() {
+    const rows = [["Group", "Member Name", "Phone", "Won Round", "Total Paid", "Current Pending Dues", "Status"]];
+    state.groups.forEach(g => {
+      normalizeGroup(g);
+      g.members.forEach(m => {
+        const r = memberPending(g, m);
+        const wm = winMonth(g, m.id);
+        rows.push([g.name, m.name, m.phone || "", wm || "Not Won", r.paid, r.pending, r.pending > 0 ? "Pending" : "Cleared"]);
+      });
+    });
+    downloadCsvFile(`ChitFund_All_Member_Dues_${new Date().toISOString().slice(0, 10)}.csv`, rows);
+  }
+
+  function exportAuctionsLogCsv() {
+    const rows = [["Group", "Round", "Period Date", "Winner", "Winning Bid", "Commission", "Dividend / Member", "Net Payable", "Gross Prize", "Net In-Hand Prize"]];
+    state.groups.forEach(g => {
+      normalizeGroup(g);
+      g.auctions.filter(a => a.recorded).forEach(a => {
+        const w = g.members.find(m => m.id === a.winnerId);
+        const winnerFee = a.winnerPaysFull ? g.monthlyAmount : a.netPayable;
+        const netInHand = a.netPrizeInHand || Math.max(0, a.prizeAmount - winnerFee);
+        rows.push([g.name, a.month, periodDate(g, a.month), w ? w.name : "Recorded", a.discount, a.commission, a.dividend, a.netPayable, a.prizeAmount, netInHand]);
+      });
+    });
+    downloadCsvFile(`ChitFund_Auctions_Log_${new Date().toISOString().slice(0, 10)}.csv`, rows);
+  }
+
+  function exportLoansPortfolioCsv() {
+    const rows = [["Borrower Name", "Phone", "Type", "Original Principal", "Current Principal", "Interest Rate %", "Interest Collected", "Pending Interest", "Principal Repaid", "Status"]];
+    (state.loans || []).forEach(l => {
+      normalizeLoan(l);
+      const lm = getLoanMetrics(l);
+      rows.push([l.borrowerName, l.phone || "", l.interestType || "simple", l.principal, lm.currentPrincipal, l.interestRate, lm.interestCollected, lm.pendingInterest, lm.principalPaid, l.status === "closed" ? "Closed" : lm.isOverdue ? "Overdue" : "Active"]);
+    });
+    downloadCsvFile(`MoneyLending_Portfolio_${new Date().toISOString().slice(0, 10)}.csv`, rows);
+  }
+
+  if ($("repExportCsvBtn")) {
+    $("repExportCsvBtn").onclick = () => {
+      if (currentReportTab === "lending") return exportLoansPortfolioCsv();
+      if (reportsGroupId) {
+        const g = getGroup(reportsGroupId);
+        if (!g) return;
+        if (currentReportTab === "dues") return exportSingleGroupDuesCsv(g);
+        if (currentReportTab === "auctions") return exportAuctionsLogCsv();
+        if (currentReportTab === "statement") {
+          const mid = $("reportMemberSelect").value || g.members[0]?.id;
+          const m = g.members.find(x => x.id === mid);
+          if (!m) return;
+          const rows = [["Group", "Member", "Round", "Period Date", "Expected Payable", "Paid", "Due", "Status"]];
+          g.auctions.filter(a => a.recorded).forEach(a => {
+            const pd = getPeriodDues(g, m, a.month);
+            rows.push([g.name, m.name, a.month, periodDate(g, a.month), pd.expected, pd.paid, pd.due, pd.status]);
+          });
+          return downloadCsvFile(`Statement_${m.name.replace(/[^a-zA-Z0-9_-]+/g, "_")}_${new Date().toISOString().slice(0, 10)}.csv`, rows);
+        }
+      }
+      if (currentReportTab === "dues") return exportAllMemberDuesCsv();
+      if (currentReportTab === "auctions") return exportAuctionsLogCsv();
+      return exportGroupsSummaryCsv();
+    };
+  }
+
+  /* --- 9. BUG FIX: WHATSAPP SUMMARY FOR ALL GROUPS & LENDING --- */
+  function openAllGroupsWhatsAppNotice() {
+    let totPool = 0, totPaid = 0, totPending = 0;
+    const lines = [];
+    state.groups.forEach(g => {
+      normalizeGroup(g);
+      let gPaid = 0, gPending = 0;
+      g.members.forEach(m => {
+        const r = memberPending(g, m);
+        gPaid += r.paid;
+        gPending += r.pending;
+      });
+      totPool += (g.memberCount * g.monthlyAmount);
+      totPaid += gPaid;
+      totPending += gPending;
+      const done = g.auctions.filter(a => a.recorded).length;
+      lines.push(`• *${g.name}* (R${done}/${g.duration})\n  Collected: ${money(gPaid)} | Pending: *${money(gPending)}*`);
+    });
+    const text = `📊 *CHIT FUND CONSOLIDATED SUMMARY*\n━━━━━━━━━━━━━━━━━━━━━\n🏢 Groups: ${state.groups.length}\n💰 Monthly Pool: ${money(totPool)}\n✅ Total Collected: ${money(totPaid)}\n⚠️ Total Pending: *${money(totPending)}*\n━━━━━━━━━━━━━━━━━━━━━\n${lines.join("\n") || "No groups yet."}\n\nThank you!`;
+    $("waMessageContent").value = text;
+    $("waTabAuctionResults").classList.remove("active");
+    $("waTabDuesSummary").classList.add("active");
+    setModal("waGroupNoticeModal", true);
+  }
+
+  function openLendingPortfolioWhatsAppNotice() {
+    let totalLent = 0, activePrincipal = 0, intEarned = 0, intPending = 0, overdue = 0;
+    (state.loans || []).forEach(l => {
+      normalizeLoan(l);
+      const lm = getLoanMetrics(l);
+      totalLent += l.principal;
+      intEarned += lm.interestCollected;
+      if (l.status !== "closed") {
+        activePrincipal += lm.currentPrincipal;
+        intPending += lm.pendingInterest;
+        if (lm.isOverdue) overdue++;
+      }
+    });
+    const text = `💰 *MONEY LENDING PORTFOLIO SUMMARY*\n━━━━━━━━━━━━━━━━━━━━━\n💼 Capital Disbursed: ${money(totalLent)}\n💵 Active Principal: ${money(activePrincipal)}\n📈 Interest Collected: ${money(intEarned)}\n⚠️ Pending Interest: *${money(intPending)}*\n⏰ Overdue Accounts: ${overdue}\n━━━━━━━━━━━━━━━━━━━━━\nGenerated: ${new Date().toLocaleDateString("en-IN")}`;
+    $("waMessageContent").value = text;
+    $("waTabAuctionResults").classList.remove("active");
+    $("waTabDuesSummary").classList.add("active");
+    setModal("waGroupNoticeModal", true);
+  }
+
+  // Initial v2.1 render pass (safe after all definitions)
+  renderDashboardAnalytics();
 
   // Handle PWA shortcut ?view=chits|loans|reports
   const urlView = new URLSearchParams(location.search).get("view");
